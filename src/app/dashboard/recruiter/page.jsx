@@ -2,7 +2,7 @@
 import React from 'react';
 import { useSession } from "@/lib/auth-client";
 import { Briefcase, Persons, Thunderbolt, CircleCheck } from '@gravity-ui/icons';
-import DashboardStats from '@/components/dashbord/DashbordStats';
+import { DashboardStats } from '@/components/dashbaord/DashboardStats';
 const RecruiterDashboardHomePage = () => {
 
     const { data: session, isPending } = useSession();
@@ -24,7 +24,6 @@ const RecruiterDashboardHomePage = () => {
     return (
         <div>
             <h2 className="text-4xl">Welcome back, {user?.name}</h2>
-
             <DashboardStats statsData={recruiterStats} />
         </div>
     );

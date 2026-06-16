@@ -1,6 +1,5 @@
-import { serverFetch } from "../core/server";
+import { protectedFetch } from "../core/server";
 
 export const getApplicationsByApplicant = async (applicantId) => {
-    return serverFetch(`api/applications?applicantId=${applicantId}`);
-    // console.log(applicantId);
+    return protectedFetch(`/api/applications?applicantId=${applicantId}`);
 }

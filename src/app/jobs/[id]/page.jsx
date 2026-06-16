@@ -1,4 +1,3 @@
-
 import React from 'react';
 import { getJobById } from '@/lib/api/jobs';
 import { Button, Link } from '@heroui/react';

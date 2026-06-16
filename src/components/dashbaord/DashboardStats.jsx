@@ -1,7 +1,7 @@
 import React from 'react';
 import { StatCard } from './StatCard';
 
- const DashbordStats = ({ statsData = [] }) => {
+export const DashboardStats = ({ statsData = [] }) => {
     return (
         <div className="w-full max-w-7xl mx-auto p-4">
             {/* Responsive Grid layout */}
@@ -18,4 +18,3 @@ import { StatCard } from './StatCard';
         </div>
     );
 };
-export default DashbordStats;

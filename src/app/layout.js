@@ -22,15 +22,13 @@ export default function RootLayout({ children }) {
   return (
     <html
       lang="en"
-     data-theme="dark"
+      data-theme="dark"
       className={`${geistSans.variable} ${geistMono.variable} dark h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
-        <Navbar/>
-        <main>
-          {children}
-        </main>
-        <Footer/>
+        <Navbar></Navbar>
+        <main>{children}</main>
+        <Footer></Footer>
       </body>
     </html>
   );

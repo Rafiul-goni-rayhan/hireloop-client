@@ -7,29 +7,46 @@ import { useSession, signOut } from "@/lib/auth-client";
 
 export default function Navbar() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const { data: session, isPending } = useSession();
-  // console.log("Session data in Navbar:", session, "Is pending:", isPending);
+  const { data: session } = useSession();
+
   const user = session?.user;
 
   const handleSignOut = async () => {
     await signOut();
+  };
 
-  }
-
+  // প্রতিটি লিংকের সাথে একটি ইউনিক id যুক্ত করা হয়েছে
   const navLinks = [
     {
+      id: "browse-jobs",
       label: "Browse Jobs",
       href: "/jobs",
     },
     {
+      id: "companies",
       label: "Companies",
       href: "/companies",
     },
     {
+      id: "pricing",
       label: "Pricing",
-      href: "/pricing",
+      href: "/plans",
     },
   ];
+
+  const dashboardLinks = {
+    seeker: '/dashboard/seeker',
+    recruiter: '/dashboard/recruiter',
+    admin: '/dashboard/admin'
+  };
+
+  if (user?.email) {
+    navLinks.push({
+      id: "dashboard", // ইউনিক id
+      label: 'Dashboard',
+      href: dashboardLinks[user?.role] || '/dashboard/seeker' // fallback হিসেবে সেফটি দেওয়া হলো
+    });
+  }
 
   return (
     <nav className="sticky top-0 z-50 border-b border-white/10 bg-[#0B0B0F]/80 backdrop-blur-xl">
@@ -54,7 +71,8 @@ export default function Navbar() {
             {/* Nav Links */}
             <ul className="flex items-center gap-1 rounded-full border border-white/10 bg-white/5 px-3 py-2">
               {navLinks.map((link) => (
-                <li key={link.href}>
+                // এখানে key হিসেবে link.id ব্যবহার করা হয়েছে
+                <li key={link.id}>
                   <Link
                     href={link.href}
                     className="rounded-full px-4 py-2 text-sm font-medium text-gray-300 transition hover:bg-white/10 hover:text-white"
@@ -70,20 +88,19 @@ export default function Navbar() {
 
             {/* Auth Links */}
             <div className="flex items-center gap-4">
-              {
-                user ?
-                  <>
-                    Hi, {user.name}!
-                    <Button onClick={handleSignOut}
-                      variant="ghost">Sign Out</Button>
-                  </>
-                  :
-                  <Link
-                    href="/auth/signin"
-                    className="text-sm font-medium text-violet-400 transition hover:text-violet-300"
-                  >
-                    Sign In
-                  </Link>}
+              {user ? (
+                <>
+                  Hi, {user.name}!
+                  <Button onClick={handleSignOut} variant="ghost">Sign Out</Button>
+                </>
+              ) : (
+                <Link
+                  href="/auth/signin"
+                  className="text-sm font-medium text-violet-400 transition hover:text-violet-300"
+                >
+                  Sign In
+                </Link>
+              )}
 
               <Button
                 as={Link}
@@ -111,11 +128,7 @@ export default function Navbar() {
                 stroke="currentColor"
                 strokeWidth={2}
               >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  d="M6 18L18 6M6 6l12 12"
-                />
+                <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
               </svg>
             ) : (
               <svg
@@ -126,11 +139,7 @@ export default function Navbar() {
                 stroke="currentColor"
                 strokeWidth={2}
               >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  d="M4 6h16M4 12h16M4 18h16"
-                />
+                <path strokeLinecap="round" strokeLinejoin="round" d="M4 6h16M4 12h16M4 18h16" />
               </svg>
             )}
           </button>
@@ -144,7 +153,8 @@ export default function Navbar() {
             {/* Nav Links */}
             <ul className="space-y-2">
               {navLinks.map((link) => (
-                <li key={link.href}>
+                // এখানেও key হিসেবে link.id ব্যবহার করা হয়েছে
+                <li key={link.id}>
                   <Link
                     href={link.href}
                     className="block rounded-xl px-4 py-3 text-base font-medium text-gray-300 transition hover:bg-white/5 hover:text-white"

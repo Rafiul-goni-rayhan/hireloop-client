@@ -41,8 +41,7 @@ const ApplyPage = async ({ params }) => {
         );
     }
 
-    const applications = await getApplicationsByApplicant(user?.id);
-    console.log(applications);
+    const applications = await getApplicationsByApplicant(user.id);
 
     const plan = await getPlanById(user?.plan || 'seeker_free')
     
